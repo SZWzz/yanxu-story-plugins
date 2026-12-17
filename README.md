@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | **Note Statistics** (`note_stats`) | [yanxu-story-plugin-note-stats](https://github.com/SZWzz/yanxu-story-plugin-note-stats) | [Releases](https://github.com/SZWzz/yanxu-story-plugin-note-stats/releases/latest) | 无界面的笔记统计与手稿健康检查，提供只读 Agent 工具 `count_words`、`story_overview`、`manuscript_health` | `log`、`agent:tools`、`story:read`、`notes:read` |
 | **Open Task Search** (`search_open_tasks`) | [yanxu-story-plugin-search-open-tasks](https://github.com/SZWzz/yanxu-story-plugin-search-open-tasks) | [Releases](https://github.com/SZWzz/yanxu-story-plugin-search-open-tasks/releases/latest) | 在搜索框输入 `@task` / `@tasks` 找出未完成的复选框任务，支持到期日、优先级、标签、人员过滤和只读 Agent 工具 `list_tasks`、`task_summary` | `notes:read`、`log`、`agent:tools` |
-| **Command Code Quota** (`commandcode_quota`) | [yanxu-story-plugin-commandcode-quota](https://github.com/SZWzz/yanxu-story-plugin-commandcode-quota) | [Releases](https://github.com/SZWzz/yanxu-story-plugin-commandcode-quota/releases/latest) | 只读的 Command Code 余额与 5 小时 / 每周 / 每月额度页面，可在 Agent 输入框下方显示额度读数；移植自 [fuqiancheng/dsh-commandcode-quota](https://github.com/fuqiancheng/dsh-commandcode-quota) | `log`、`network`、`provider:read`、`storage`、`ui:pages` |
+| **Command Code Quota** (`commandcode_quota`) | [yanxu-story-plugin-commandcode](https://github.com/SZWzz/yanxu-story-plugin-commandcode) | [Releases](https://github.com/SZWzz/yanxu-story-plugin-commandcode/releases/latest) | 只读的 Command Code 余额与 5 小时 / 每周 / 每月额度页面，可在 Agent 输入框下方显示额度读数；移植自 [fuqiancheng/dsh-commandcode-quota](https://github.com/fuqiancheng/dsh-commandcode-quota) | `log`、`network`、`provider:read`、`storage`、`ui:pages` |
 
 ## 安装
 
@@ -41,7 +41,7 @@
 
 SDK 的 `ALLOWED_PERMISSIONS` 当前列出 `notes:read`、`notes:write`、`network`、`storage`、`log`、`agent:tools`、`ui:pages`、`story:read`、`story:propose`、`provider:read`；允许的 manifest schema 为 1 和 2。SDK 源码在 [SZWzz/yanxu-plugin-sdk](https://github.com/SZWzz/yanxu-plugin-sdk)，`main` 分支与 `v0.2.0` 标签均通过 CI（Python 3.11 / 3.12）。它**尚未发布到 PyPI**；0.2.0 的 wheel 与 `SHA256SUMS` 附在 [v0.2.0 Release](https://github.com/SZWzz/yanxu-plugin-sdk/releases/tag/v0.2.0)，下载后先校验再安装：`pip install yanxu_plugin_sdk-0.2.0-py3-none-any.whl`。该 wheel（SHA-256 `8e21f45c9aae22cc719765e0c472f65783dca36f7986f1d3057d07a24d072311`）与主应用 `vendor/plugin-sdk` 中固定并校验的副本逐字节一致；本地开发也可从仓库用 `pip install -e ".[dev]"`。各插件仓库自带的 `scripts/pack_plugin.py` 负责本地和 CI 打包，签出的包可以用 SDK 验签；其中 `commandcode_quota` 的打包脚本对 `contributes.slots`、`contributes.settings` 等清单字段还做了更严格的校验，SDK 的通用校验不覆盖这些额外约束。
 
-SDK 仓库的 Release 工作流由 `v*` 标签触发：验证标签与 `pyproject.toml` 版本一致、运行 lint 和测试、从标签源码构建 wheel，再把 wheel 与 `SHA256SUMS` 附到该标签的 GitHub Release。后续版本（例如 0.3.0）应重新构建并发布自己的 wheel，主应用再按新的摘要 pin 住。其他仓库若要固定 SDK，请用 git tag 引用（例如 `git+https://github.com/SZWzz/yanxu-plugin-sdk@v0.2.0`），不要依赖会漂移的分支。**SZWzz/yanxu-plugin-sdk 已公开**（MIT），上面的仓库链接、Release 下载和 git 安装方式在匿名访问下可用；三个插件仓库和本索引仓库仍为私有，转公开前外部读者只能访问 SDK 仓库。
+SDK 仓库的 Release 工作流由 `v*` 标签触发：验证标签与 `pyproject.toml` 版本一致、运行 lint 和测试、从标签源码构建 wheel，再把 wheel 与 `SHA256SUMS` 附到该标签的 GitHub Release。后续版本（例如 0.3.0）应重新构建并发布自己的 wheel，主应用再按新的摘要 pin 住。其他仓库若要固定 SDK，请用 git tag 引用（例如 `git+https://github.com/SZWzz/yanxu-plugin-sdk@v0.2.0`），不要依赖会漂移的分支。**SZWzz/yanxu-plugin-sdk 已公开**（MIT），上面的仓库链接、Release 下载和 git 安装方式在匿名访问下可用。三个插件仓库和本索引仓库也已公开；主应用 `SZWzz/yanxu-story` 仍为私有。
 
 SDK 负责的是**包格式、签名与验签**，不是运行时插件 API。编写插件所需的入口类、生命周期、hook、宿主路由与权限行为，请阅读 Yanxu Story 主仓库的 `docs/PLUGINS.md`，并参考各插件仓库的 `plugin/main.py` 与测试。
 
