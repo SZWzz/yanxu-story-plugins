@@ -33,13 +33,13 @@
 
 插件以签名的 `.yxplugin`（zip）分发，内部包含 `manifest.json`、`signature.json`、`plugin/` 代码，可选 `wheels/` 离线依赖和根目录的说明 / 许可文件（`README.md`、`LICENSE`、`NOTICE`）。发布者用 Ed25519 签名，签名覆盖清单原文的规范 JSON，以及除 `manifest.json`、`signature.json` 外每个文件的 SHA-256。
 
-`.yxplugin` 的签名与归档校验由 MIT 许可的共享库 **`yanxu-plugin-sdk`**（当前 0.2.0）定义，宿主固定使用随应用分发并校验过摘要的构建，不从包索引临时拉取。SDK 导出：
+`.yxplugin` 的签名与归档校验由 MIT 许可的共享库 **[`yanxu-plugin-sdk`](https://github.com/SZWzz/yanxu-plugin-sdk)**（当前 0.2.0，标签 [`v0.2.0`](https://github.com/SZWzz/yanxu-plugin-sdk/tree/v0.2.0)）定义，宿主固定使用随应用分发并校验过摘要的构建，不从包索引临时拉取。SDK 导出：
 
 - `pack_package(source, key_path, out)`、`keygen(path)` —— 生成密钥对、打包并签名；
 - `read_package(path)`、`verify_package(blob)` —— 验签并返回 `PackageInfo`（`manifest`、`fingerprint`、`public_key_b64`、`archive_sha256`、`files`）；
 - `fingerprint_of`、`canonical_json`、`ALLOWED_PERMISSIONS`、`MANIFEST_SCHEMAS` 与带稳定错误码的 `PackageError`。
 
-SDK 的 `ALLOWED_PERMISSIONS` 当前列出 `notes:read`、`notes:write`、`network`、`storage`、`log`、`agent:tools`、`ui:pages`、`story:read`、`story:propose`、`provider:read`；允许的 manifest schema 为 1 和 2。SDK 源码目前还没有公开的 GitHub 仓库，也没有发布到 PyPI，所以这里不提供安装命令。各插件仓库自带的 `scripts/pack_plugin.py` 负责本地和 CI 打包，签出的包可以用 SDK 验签；其中 `commandcode_quota` 的打包脚本对 `contributes.slots`、`contributes.settings` 等清单字段还做了更严格的校验，SDK 的通用校验不覆盖这些额外约束。
+SDK 的 `ALLOWED_PERMISSIONS` 当前列出 `notes:read`、`notes:write`、`network`、`storage`、`log`、`agent:tools`、`ui:pages`、`story:read`、`story:propose`、`provider:read`；允许的 manifest schema 为 1 和 2。SDK 源码在 [SZWzz/yanxu-plugin-sdk](https://github.com/SZWzz/yanxu-plugin-sdk)，`main` 分支与 `v0.2.0` 标签均通过 CI（Python 3.11 / 3.12）；它**尚未发布到 PyPI**，请从该仓库按 `pip install -e ".[dev]"` 进行本地开发或 `pip wheel .` 构建。宿主 git 依赖时请固定到与 `vendor/plugin-sdk` 中 wheel 摘要一致的版本（0.2.0 wheel SHA-256：`8e21f45c9aae22cc719765e0c472f65783dca36f7986f1d3057d07a24d072311`）。各插件仓库自带的 `scripts/pack_plugin.py` 负责本地和 CI 打包，签出的包可以用 SDK 验签；其中 `commandcode_quota` 的打包脚本对 `contributes.slots`、`contributes.settings` 等清单字段还做了更严格的校验，SDK 的通用校验不覆盖这些额外约束。
 
 SDK 负责的是**包格式、签名与验签**，不是运行时插件 API。编写插件所需的入口类、生命周期、hook、宿主路由与权限行为，请阅读 Yanxu Story 主仓库的 `docs/PLUGINS.md`，并参考各插件仓库的 `plugin/main.py` 与测试。
 
