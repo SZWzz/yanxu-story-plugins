@@ -1,0 +1,5 @@
+# The three plugin checkouts are independent Git repositories, not part of this index repo.
+/note_stats/
+/search_open_tasks/
+/commandcode_quota/
+.DS_Store
