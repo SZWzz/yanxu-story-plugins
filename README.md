@@ -7,6 +7,8 @@
 | **Note Statistics** (`note_stats`) | [yanxu-story-plugin-note-stats](https://github.com/SZWzz/yanxu-story-plugin-note-stats) | [Releases](https://github.com/SZWzz/yanxu-story-plugin-note-stats/releases/latest) | 无界面的笔记统计与手稿健康检查，提供只读 Agent 工具 `count_words`、`story_overview`、`manuscript_health` | `log`、`agent:tools`、`story:read`、`notes:read` |
 | **Open Task Search** (`search_open_tasks`) | [yanxu-story-plugin-search-open-tasks](https://github.com/SZWzz/yanxu-story-plugin-search-open-tasks) | [Releases](https://github.com/SZWzz/yanxu-story-plugin-search-open-tasks/releases/latest) | 在搜索框输入 `@task` / `@tasks` 找出未完成的复选框任务，支持到期日、优先级、标签、人员过滤和只读 Agent 工具 `list_tasks`、`task_summary` | `notes:read`、`log`、`agent:tools` |
 | **Command Code Quota** (`commandcode_quota`) | [yanxu-story-plugin-commandcode](https://github.com/SZWzz/yanxu-story-plugin-commandcode) | [Releases](https://github.com/SZWzz/yanxu-story-plugin-commandcode/releases/latest) | 只读的 Command Code 余额与 5 小时 / 每周 / 每月额度页面，可在 Agent 输入框下方显示额度读数；移植自 [fuqiancheng/dsh-commandcode-quota](https://github.com/fuqiancheng/dsh-commandcode-quota) | `log`、`network`、`provider:read`、`storage`、`ui:pages` |
+| **男频系统流与悬疑反转题材包** (`genre_male_system_mystery`) | [yanxu-story-plugin-male-system-mystery](https://github.com/SZWzz/yanxu-story-plugin-male-system-mystery) | [Releases](https://github.com/SZWzz/yanxu-story-plugin-male-system-mystery/releases/latest) | 官方示例题材包 #1：金手指规则 / 悬疑反转台账资料类型、章节蓝图字段槽、只读技能与知识、`on_chapter_audit` 确定性审计钩子（advisory findings，可豁免，不阻断保存） | `story:read`、`log` |
+| **女频商业短篇生产包** (`genre_short_commercial`) | [yanxu-story-plugin-short-commercial](https://github.com/SZWzz/yanxu-story-plugin-short-commercial) | [Releases](https://github.com/SZWzz/yanxu-story-plugin-short-commercial/releases/latest) | 官方示例题材包 #2（纯声明式、零权限、无 Python 进程，全平台即装即用）：短篇选题与开局对比卡 / 发后数据复盘卡资料类型、短篇节拍蓝图字段、只读技能与知识 | 零权限 |
 
 ## 安装
 
@@ -18,16 +20,16 @@
 
 ## 发布者与验签
 
-三个插件由同一把第一方发布者密钥（Ed25519）签名，发布包在各自仓库的 Release 工作流里生成：
+各官方插件由同一把第一方发布者密钥（Ed25519）签名，发布包在各自仓库的 Release 工作流里生成：
 
 - 公钥指纹：`sha256:ad6eff768d4876936325a232ef79d6eaf43c805aea0172390e5eaab1c92a4562`
 - 公钥（base64）：`5U6G6ArcPp/Fg4a4AmzgfyVN5MS7Yb/ByFZBq0QRc2g=`
 
-私钥只保存在维护者本机和三个仓库的加密 Actions secret `PLUGIN_SIGNING_KEY` 中，不进入任何仓库或 Release。安装时若界面显示的指纹与上面不一致，请不要信任该包。公钥指纹发生变化属于发布者身份变更，需要同步更新宿主信任记录。
+私钥只保存在维护者本机和各插件仓库的加密 Actions secret `PLUGIN_SIGNING_KEY` 中，不进入任何仓库或 Release。安装时若界面显示的指纹与上面不一致，请不要信任该包。公钥指纹发生变化属于发布者身份变更，需要同步更新宿主信任记录。
 
 ## 宿主兼容
 
-各插件在各自的 `manifest.json` 中声明要求；当前三个插件的 `min_app_version` 均为 **0.6.3**，`python` 为 `>=3.11`。更早的宿主版本未经验证。具体版本要求以各插件仓库当前清单为准，本索引不复制版本号。
+各插件在各自的 `manifest.json` 中声明要求；各插件在各自 `manifest.json` 中声明 `min_app_version`（既有插件为 **0.6.3**；schema 3 题材包需要宿主 **0.6.4a3** / `0.6.4` 及以上，以各自清单为准），`python` 为 `>=3.11`。更早的宿主版本未经验证。具体版本要求以各插件仓库当前清单为准，本索引不复制版本号。
 
 ## 包格式与共享 SDK
 
